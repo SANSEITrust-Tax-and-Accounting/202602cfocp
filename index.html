@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light" style=""><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【一都三県限定】10xCFO 実践リアル実演会</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+    <style>
+      /* Reset & Base Styles - Hakuhodo Inspired */
+      :root {
+        --color-black: #000000;
+        --color-dark-gray: #333333;
+        --color-medium-gray: #666666;
+        --color-light-gray: #f5f5f5;
+        --color-white: #ffffff;
+        --color-accent: #e60012;
+        --font-primary: 'Noto Sans JP', 'Yu Gothic', 'Hiragino Kaku Gothic ProN', sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: var(--font-primary);
+        color: var(--color-black);
+        background-color: var(--color-white);
+        line-height: 2;
+        font-size: 16px;
+        font-weight: 300; /* Minimalist light weight */
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      /* Typography */
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-weight: 400; /* Lighter headings */
+        line-height: 1.4;
+        letter-spacing: 0.05em;
+      }
+
+      p {
+        margin-bottom: 2em;
+        text-align: justify;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: opacity 0.3s ease;
+      }
+
+      a:hover {
+        opacity: 0.7;
+      }
+
+      /* Layout Utilities */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 40px;
+        width: 100%;
+      }
+
+      section {
+        padding: 100px 0;
+      }
+
+      .bg-light {
+        background-color: var(--color-light-gray);
+      }
+
+      .bg-white {
+        background-color: var(--color-white);
+      }
+
+      .grid {
+        display: grid;
+        gap: 40px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      @media (max-width: 768px) {
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+        section {
+          padding: 60px 0;
+        }
+        .container {
+          padding: 0 20px;
+        }
+      }
+
+      /* Components */
+      .btn {
+        display: inline-block;
+        padding: 15px 50px;
+        background-color: var(--color-accent);
+        color: var(--color-white);
+        font-size: 16px;
+        letter-spacing: 0.1em;
+        border: 1px solid var(--color-accent);
+        transition: all 0.3s ease;
+        text-align: center;
+        min-width: 280px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn:hover {
+        background-color: #fff;
+        color: var(--color-accent);
+        opacity: 1;
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        color: var(--color-black);
+        border: 1px solid var(--color-black);
+      }
+
+      .btn-outline:hover {
+        background-color: var(--color-black);
+        color: var(--color-white);
+      }
+
+      .section-title {
+        font-size: 32px;
+        margin-bottom: 60px;
+        position: relative;
+        padding-left: 20px;
+        border-left: 4px solid var(--color-accent);
+      }
+
+      .card {
+        background: #fff;
+        padding: 40px;
+        height: 100%;
+        border: 1px solid #eee; /* Subtle border instead of shadow */
+      }
+
+      /* Specific Sections */
+
+      /* Hero */
+      .hero {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        padding: 120px 0;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+        margin-bottom: 20px;
+        font-weight: 500;
+      }
+
+      .hero .subtitle {
+        font-size: 24px;
+        color: var(--color-accent);
+        margin-bottom: 40px;
+        font-weight: 400;
+      }
+
+      .hero .lead {
+        font-size: 18px;
+        max-width: 800px;
+        margin: 0 auto 60px;
+        line-height: 2.2;
+      }
+
+      .hero .tag-box {
+        display: inline-block;
+        border: 1px solid var(--color-black);
+        padding: 15px 30px;
+        margin-bottom: 40px;
+        font-size: 14px;
+        letter-spacing: 0.1em;
+      }
+
+      /* Checklist */
+      .check-list {
+        list-style: none;
+      }
+
+      .check-list li {
+        margin-bottom: 20px;
+        padding-left: 30px;
+        position: relative;
+        font-size: 18px;
+      }
+
+      .check-list li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 12px;
+        width: 15px;
+        height: 1px;
+        background-color: var(--color-accent);
+      }
+
+      .message-box {
+        margin-top: 40px;
+        font-weight: 500;
+        font-size: 20px;
+        text-align: center;
+      }
+
+      /* Approach */
+      .approach-box {
+        border-left: 1px solid var(--color-black);
+        padding-left: 40px;
+        margin-top: 40px;
+      }
+
+      /* Themes */
+      .theme-list {
+        counter-reset: theme-counter;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .theme-item {
+        background: var(--color-white);
+        padding: 30px;
+        border-top: 2px solid var(--color-accent);
+        position: relative;
+      }
+
+      .theme-item::before {
+        counter-increment: theme-counter;
+        content: '0' counter(theme-counter);
+        font-size: 40px;
+        color: #eee;
+        font-weight: 700;
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        line-height: 1;
+      }
+
+      .theme-item h4 {
+        margin-bottom: 15px;
+        font-size: 18px;
+        font-weight: 500;
+        padding-right: 40px;
+      }
+
+      /* Goals */
+      .goal-list {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+      }
+
+      .goal-item {
+        display: flex;
+        align-items: baseline;
+        gap: 20px;
+      }
+
+      .goal-number {
+        font-size: 32px;
+        color: var(--color-accent);
+        font-weight: 300;
+        min-width: 40px;
+      }
+
+      /* Overview Table */
+      .overview-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 40px;
+      }
+
+      .overview-table th,
+      .overview-table td {
+        padding: 20px;
+        border-bottom: 1px solid #ddd;
+        text-align: left;
+      }
+
+      .overview-table th {
+        width: 30%;
+        color: var(--color-medium-gray);
+        font-weight: 400;
+        vertical-align: top;
+      }
+
+      .overview-table td {
+        font-weight: 400;
+      }
+
+      /* Flow */
+      .flow-container {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .flow-step {
+        display: flex;
+        gap: 40px;
+        padding: 40px 0;
+        border-bottom: 1px solid #eee;
+        position: relative;
+      }
+
+      .flow-step:last-child {
+        border-bottom: none;
+      }
+
+      .flow-num {
+        font-size: 14px;
+        color: var(--color-accent);
+        font-weight: 700;
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        letter-spacing: 0.1em;
+        padding-top: 10px;
+      }
+
+      .flow-content h4 {
+        font-size: 20px;
+        margin-bottom: 10px;
+      }
+
+      .flow-content p {
+        font-size: 14px;
+        color: var(--color-medium-gray);
+        margin-bottom: 0;
+      }
+
+      /* Organizer */
+      .profile-section {
+        display: flex;
+        gap: 60px;
+        align-items: center;
+        margin-top: 60px;
+      }
+
+      .profile-img {
+        width: 300px;
+        height: 300px;
+        object-fit: cover;
+      }
+
+      .profile-content h4 {
+        font-size: 24px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--color-black);
+        padding-bottom: 20px;
+        display: inline-block;
+      }
+
+      .profile-list {
+        list-style: none;
+        font-size: 14px;
+        color: var(--color-dark-gray);
+      }
+
+      .profile-list li {
+        margin-bottom: 10px;
+      }
+
+      @media (max-width: 768px) {
+        .profile-section {
+          flex-direction: column;
+          text-align: center;
+          gap: 30px;
+        }
+        .profile-content h4 {
+          display: block;
+        }
+      }
+
+      /* Roadmap */
+      .roadmap-steps {
+        border-left: 1px solid var(--color-black);
+        padding-left: 40px;
+        margin-left: 20px;
+      }
+
+      .roadmap-step {
+        margin-bottom: 60px;
+        position: relative;
+      }
+
+      .roadmap-step::before {
+        content: '';
+        position: absolute;
+        left: -46px;
+        top: 10px;
+        width: 12px;
+        height: 12px;
+        background: var(--color-accent);
+        border-radius: 50%;
+      }
+
+      .roadmap-phase {
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        color: var(--color-medium-gray);
+        margin-bottom: 10px;
+        display: block;
+      }
+
+      .roadmap-title {
+        font-size: 20px;
+        margin-bottom: 10px;
+      }
+
+      /* FAQ */
+      .faq-list {
+        border-top: 1px solid var(--color-black);
+      }
+
+      .faq-item {
+        border-bottom: 1px solid #ddd;
+        padding: 30px 0;
+      }
+
+      .faq-q {
+        font-size: 18px;
+        font-weight: 500;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+      }
+
+      .faq-q::before {
+        content: 'Q.';
+        color: var(--color-accent);
+        font-family: serif;
+      }
+
+      .faq-a {
+        padding-left: 35px;
+        font-size: 15px;
+        color: var(--color-dark-gray);
+      }
+
+      /* Footer CTA */
+      .footer-cta {
+        text-align: center;
+        padding: 120px 0;
+        background-color: var(--color-black);
+        color: var(--color-white);
+      }
+
+      .footer-cta h2 {
+        color: var(--color-white);
+        border: none;
+        margin-bottom: 40px;
+        font-size: 36px;
+      }
+
+      .note {
+        font-size: 12px;
+        color: var(--color-medium-gray);
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body style="">
+    <!-- Hero Section -->
+    <section class="hero bg-light">
+      <div class="container">
+        <div class="tag-box">一都三県限定・税理士事務所5社限定</div>
+        <h1>10xCFO 実践リアル実演会</h1>
+        <div class="subtitle">3か月・15万円キャンペーン</div>
+        <p class="lead">
+          税理士事務所が、顧問先に対して「CFO支援」を提供できる状態を目指す、<br>
+          3か月の実装型プログラムです。<br>
+          座学中心ではなく、税理士の先生の既存顧問先3社を題材に、<br>
+          実務で使える形に落とし込むことを重視します。
+        </p>
+        <a href="https://utage-system.com/event/tDV8bAVS7o05/register" class="btn">お申込み（フォーム）</a>
+      </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="bg-white">
+      <div class="container">
+        <h2 class="section-title">このプログラムが役立つ状況</h2>
+        <div class="grid grid-2">
+          <ul class="check-list">
+            <li>顧問料が上がりにくく、提供価値の説明が難しい</li>
+            <li>記帳・申告に時間を取られ、付加価値業務に手が回りにくい</li>
+          </ul>
+          <ul class="check-list">
+            <li>経営支援に取り組みたいが、何から始めるべきか決めづらい</li>
+            <li>CFOサービスに関心はあるが、実務の進め方がイメージしにくい</li>
+          </ul>
+        </div>
+        <div class="message-box">「理屈は分かるが、現場で形にできない」を減らすための設計です。</div>
+      </div>
+    </section>
+
+    <!-- Approach Section -->
+    <section class="bg-light">
+      <div class="container">
+        <h2 class="section-title">進め方</h2>
+        <p>
+          この実演会は、一般的なセミナーのように知識を増やすことが主目的ではありません。税理士の先生の事務所から顧問先3社（既存顧客が好ましい）を選び、実案件の中でCFO支援のプロセスを一緒に組み立てます。
+        </p>
+
+        <div class="approach-box">
+          <h3>打合せ頻度（目安）</h3>
+          <p>
+            <strong>2週間に1回、1時間程度の定例会（Zoom）</strong>があります。<br>
+            加えて、顧問先3社の状況に応じて、必要な作業（資料整備・面談準備など）を進め、定例でレビューしながら整えます。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Themes Section -->
+    <section class="bg-white">
+      <div class="container">
+        <h2 class="section-title">3か月で扱う主なテーマ</h2>
+        <p>顧問先3社に対して、以下を実務として進めます。</p>
+
+        <div class="theme-list">
+          <div class="theme-item">
+            <h4>資金繰り構造の再設計</h4>
+          </div>
+          <div class="theme-item">
+            <h4>収益モデルの可視化</h4>
+          </div>
+          <div class="theme-item">
+            <h4>KPI設計</h4>
+          </div>
+          <div class="theme-item">
+            <h4>社長面談の進め方</h4>
+            <p>論点設計・質問・合意形成</p>
+          </div>
+          <div class="theme-item">
+            <h4>CFOレポート実演</h4>
+            <p>作り方・使い方の実演</p>
+          </div>
+        </div>
+        <p class="note">※「現場で回る形」にするため、テンプレート化・再利用できる形で整えていきます。</p>
+      </div>
+    </section>
+
+    <!-- Goals Section -->
+    <section class="bg-light">
+      <div class="container">
+        <h2 class="section-title">到達目標</h2>
+        <p>3か月のゴールは「完璧なCFOサービス完成」ではなく、税理士事務所として次の状態に近づくことです。</p>
+
+        <div class="goal-list">
+          <div class="goal-item">
+            <span class="goal-number">01</span>
+            <div>顧問先との面談が「報告」中心から「意思決定」中心になる</div>
+          </div>
+          <div class="goal-item">
+            <span class="goal-number">02</span>
+            <div>価値提供の説明がしやすくなり、顧問単価設計の土台ができる</div>
+          </div>
+          <div class="goal-item">
+            <span class="goal-number">03</span>
+            <div>事務所内で再現できる（属人化しにくい）支援の型ができる</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overview & Pricing Section -->
+    <section class="bg-white">
+      <div class="container">
+        <h2 class="section-title">プログラム概要</h2>
+
+        <table class="overview-table">
+          <tbody><tr>
+            <th>対象</th>
+            <td>一都三県の税理士事務所</td>
+          </tr>
+          <tr>
+            <th>募集</th>
+            <td>5社</td>
+          </tr>
+          <tr>
+            <th>期間</th>
+            <td>3ヶ月</td>
+          </tr>
+          <tr>
+            <th>実施</th>
+            <td>オンライン（Zoom）</td>
+          </tr>
+          <tr>
+            <th>定例</th>
+            <td>2週間に1回／1時間程度（目安）</td>
+          </tr>
+          <tr>
+            <th>費用</th>
+            <td><strong>月額50,000円（3ヶ月合計150,000円）</strong></td>
+          </tr>
+        </tbody></table>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>料金について</h3>
+            <p>
+              通常、CFO支援は「1社あたり月額20万円」を基準に設計している前提のため、今回は税理士事務所側の立ち上げ・実装を優先したキャンペーン価格としてご案内しています。（この3か月で、提案・面談・KPI・レポート等の"提供一式"を作るイメージです）
+            </p>
+          </div>
+          <div class="card bg-light">
+            <h3>追加開催（任意参加）</h3>
+            <p>
+              税理士事務所＋顧問先3社（合計4者参加）での、リアル経営実演会（月額10,000円）も実施します。現場での論点整理や設計を一緒に進めたい場合にご活用ください。
+            </p>
+            <p class="note">※月額5万円の本体プログラムとは別枠です。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Limited & Conditions -->
+    <section class="bg-light">
+      <div class="container">
+        <div class="grid grid-2">
+          <div>
+            <h2 class="section-title">少人数の理由</h2>
+            <p>
+              実務に踏み込むため、参加社数を増やすよりも、個別事情に合わせて一緒に組み立てる時間を確保する設計にしています。（資料やプロセスを"作る"ところまで扱うためです）
+            </p>
+          </div>
+          <div>
+            <h2 class="section-title">参加条件</h2>
+            <ul class="check-list">
+              <li>一都三県に所在</li>
+              <li>既存の顧問先3社を想定できる（既存顧客が好ましい）</li>
+              <li>記帳・申告中心から、意思決定支援へ比重を移していきたい</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flow Section -->
+    <section class="bg-white">
+      <div class="container">
+        <h2 class="section-title">お申込みの流れ</h2>
+
+        <div class="flow-container">
+          <div class="flow-step">
+            <div class="flow-num">STEP 01</div>
+            <div class="flow-content">
+              <h4>エントリーフォーム送信</h4>
+              <p>このページ下部のボタンから必要情報を入力・送信してください</p>
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <div class="flow-num">STEP 02</div>
+            <div class="flow-content">
+              <h4>日程調整（無料説明会）</h4>
+              <p>フォーム送信後、無料の個別説明会（Zoom）の日程調整をご案内します</p>
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <div class="flow-num">STEP 03</div>
+            <div class="flow-content">
+              <h4>参加可否の確定</h4>
+              <p>説明会後、相互に内容を確認の上、正式に参加可否を決定します</p>
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <div class="flow-num">STEP 04</div>
+            <div class="flow-content">
+              <h4>プログラム開始</h4>
+              <p>参加確定後、顧問先3社の選定などを進め、定例会を開始します</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 60px">
+          <a href="https://utage-system.com/event/tDV8bAVS7o05/register" class="btn">お申込みフォームへ</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organizer Section -->
+    <section class="bg-light">
+      <div class="container">
+        <h2 class="section-title">運営・伴走者</h2>
+
+        <div>
+          <h3>三聖トラスト会計事務所（運営）</h3>
+          <p><a href="https://www.sansei-tokyo.co.jp/ja/" target="_blank">https://www.sansei-tokyo.co.jp/ja/</a></p>
+        </div>
+
+        <div class="profile-section">
+          <img src="https://www.genspark.ai/api/files/s/iDJHNzKB" alt="福岡 武彦" class="profile-img" data-height-listener-added="true">
+          <div class="profile-content">
+            <h4>代表税理士：福岡 武彦（伴走）</h4>
+            <ul class="profile-list">
+              <li>1960年生まれ</li>
+              <li>国際ビジネス、財務会計、国内・海外のインバウンド税務会計に30年以上携わる</li>
+              <li>大手監査法人KPMGの金融・国際取引税務部、米国海外勤務、外資企業勤務を経て会計事務所を開設</li>
+            </ul>
+            <div style="margin-top: 20px; font-size: 14px">
+              <p>
+                <strong>三聖トラスト会計事務所</strong><br>
+                〒104-0061 東京都中央区銀座7-2-6 銀座アステルビル4階<br>
+                Tel 03-6280-6461（代）
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section class="bg-white">
+      <div class="container">
+        <h2 class="section-title">導入ロードマップ（モデルプラン）</h2>
+        <p>
+          本サービスはワンパッケージですが、顧問先の状況に応じて、以下のフェーズを意識して段階的に価値を提供していくことが効果的です。
+        </p>
+
+        <div class="roadmap-steps">
+          <div class="roadmap-step">
+            <span class="roadmap-phase">PHASE 1 (0〜3ヶ月)</span>
+            <div class="roadmap-title">財務健康診断、KPIダッシュボード導入、13週キャッシュフロー設計</div>
+          </div>
+          <div class="roadmap-step">
+            <span class="roadmap-phase">PHASE 2 (3〜12ヶ月)</span>
+            <div class="roadmap-title">管理会計導入、投資意思決定支援、資本政策策定</div>
+          </div>
+          <div class="roadmap-step">
+            <span class="roadmap-phase">PHASE 3 (1年〜)</span>
+            <div class="roadmap-title">企業価値最大化、M&amp;A/Exit準備、内部統制強化</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="bg-light">
+      <div class="container">
+        <h2 class="section-title">よくある質問（FAQ）</h2>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-q">Zoomのみで進めますか？</div>
+            <div class="faq-a">はい、基本はZoomです。必要に応じて、資料共有や事前準備の進め方を調整します。</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">顧問先3社は新規でもよいですか？</div>
+            <div class="faq-a">可能ですが、3か月での実装を進めやすい点から、既存顧客が好ましい設計です。</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">定例（2週間に1回）以外の時間はどれくらい必要ですか？</div>
+            <div class="faq-a">
+              顧問先3社の状況によります。目安としては、定例で決めた宿題（資料整備・面談準備など）を、無理のない範囲で積み上げる運用になります。
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">申込後、すぐに参加が確定しますか？</div>
+            <div class="faq-a">
+              いいえ。フォーム送信後に無料説明会（Zoom）を実施し、相互に内容を確認した上で正式に参加可否を決定します。
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">3か月で本当に効果が出ますか？</div>
+            <div class="faq-a">
+              目的は「完全完成」ではなく、実務で使える型（面談・KPI・レポート・提案導線）を顧問先3社で作り切ることです。そこから継続契約に繋げる設計になります。
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">途中で参加を中止することはできますか？</div>
+            <div class="faq-a">
+              プログラムは3か月一括での設計のため、原則として途中中止による返金は対応しておりません。参加前の無料説明会で内容を十分にご確認ください。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="footer-cta">
+      <div class="container">
+        <h2>今すぐエントリーする</h2>
+        <p>まずは無料説明会で詳細をご確認ください</p>
+        <a href="https://utage-system.com/event/tDV8bAVS7o05/register" class="btn">お申込みフォームはこちら</a>
+        <p class="note">※5社限定のため、定員に達し次第募集を終了します</p>
+      </div>
+    </section>
+  
+
+</body></html>
